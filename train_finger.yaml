@@ -1,0 +1,36 @@
+# feeder
+feeder: MSHAformer.feeder.Feeder_finger_10
+
+# model
+model: MSHAformer.net.msha_net_finger
+#weights: /home/yande/ST-TR/code/prova20/epoch111_model.pt
+phase: train
+
+
+model_args:
+  num_scales: 3
+  num_layers: 3
+  num_class: 3
+  input1_dim: 63
+  input2_dim: 384
+  input_dim: 256
+  out_channel: 256
+  kernel_size: [13,11,7,5]
+  stride: [2,2,2,2]
+
+
+# optim
+scheduler: 1
+weight_decay: 0.0001
+base_lr: 0.001
+step: [60,90]
+
+# training
+device: [3]
+batch_size: 16
+test_batch_size: 160
+num_epoch: 110
+nesterov: True
+
+
+
